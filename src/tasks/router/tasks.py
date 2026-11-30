@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from api.dependencies import get_task_service
-from tasks.schemas.task import TaskCreate, TaskRead, TaskUpdate
-from tasks.services.task import TaskNotFoundError, TaskService
+from src.api.dependencies import get_task_service
+from src.tasks.schemas.task import TaskCreate, TaskRead, TaskUpdate
+from src.tasks.services.task import TaskNotFoundError, TaskService
 
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])

@@ -1,4 +1,5 @@
-from db.base import Base
+from src.db.base import Base
+
 from sqlalchemy.orm import mapped_column, Mapped
 
 class TaskORM(Base):

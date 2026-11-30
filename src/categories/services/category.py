@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
-from categories.repositories.category import CategoryRepository
-from categories.schemas.category import CategoryCreate, CategoryRead, CategoryUpdate
+
+from src.categories.repositories.category import CategoryRepository
+from src.categories.schemas.category import CategoryCreate, CategoryRead, CategoryUpdate
 
 class CategoryNotFoundError(Exception):
     pass

@@ -1,6 +1,6 @@
-from api.dependencies import get_category_service
-from categories.services.category import CategoryService, CategoryNotFoundError
-from categories.schemas.category import CategoryRead, CategoryCreate, CategoryUpdate
+from src.api.dependencies import get_category_service
+from src.categories.services.category import CategoryService, CategoryNotFoundError
+from src.categories.schemas.category import CategoryRead, CategoryCreate, CategoryUpdate
 
 from fastapi import APIRouter, Depends, status, HTTPException
 

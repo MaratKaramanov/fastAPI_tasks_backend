@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
-from tasks.repositories.task import TaskRepository
-from tasks.schemas.task import TaskRead, TaskCreate, TaskUpdate
+
+from src.tasks.repositories.task import TaskRepository
+from src.tasks.schemas.task import TaskRead, TaskCreate, TaskUpdate
 
 class TaskNotFoundError(Exception):
     pass

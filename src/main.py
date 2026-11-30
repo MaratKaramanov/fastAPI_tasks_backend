@@ -152,25 +152,18 @@
 #      db.commit()
 #      return
 
-from api.router import api_router
-from core.config import get_settings
-from db.base import Base
-from db.session import engine
+from src.api.router import api_router
+from src.core.config import get_settings
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from contextlib import asynccontextmanager
 
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    from tasks.models.task import TaskORM
-    from categories.models.category import CategoryORM
-    Base.metadata.create_all(bind=engine)
-    yield
+
+
 
 settings = get_settings()
-app = FastAPI(lifespan=lifespan)
+app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
