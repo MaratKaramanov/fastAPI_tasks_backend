@@ -3,8 +3,10 @@ from sqlalchemy.orm import Session
 from src.categories.repositories.category import CategoryRepository
 from src.categories.schemas.category import CategoryCreate, CategoryRead, CategoryUpdate
 
+
 class CategoryNotFoundError(Exception):
     pass
+
 
 class CategoryService:
     def __init__(self, db: Session):
@@ -31,8 +33,6 @@ class CategoryService:
 
         self.db.commit()
         return CategoryRead.model_validate(category)
-        
-        
 
     def delete_category(self, id: str):
         category = self.repository.get_by_id(id=id)

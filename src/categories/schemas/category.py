@@ -2,13 +2,15 @@ from pydantic import BaseModel, ConfigDict
 
 
 class CategoryRead(BaseModel):
-     model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True)
 
-     id: str
-     name: str
+    id: str
+    name: str
+
 
 class CategoryCreate(BaseModel):
-     name: str
+    name: str
+
 
 class CategoryUpdate(BaseModel):
-     name: str | None = None
+    name: str | None = None

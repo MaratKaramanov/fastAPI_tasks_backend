@@ -1,10 +1,12 @@
 from sqlalchemy.orm import Session
 
 from src.tasks.repositories.task import TaskRepository
-from src.tasks.schemas.task import TaskRead, TaskCreate, TaskUpdate
+from src.tasks.schemas.task import TaskCreate, TaskRead, TaskUpdate
+
 
 class TaskNotFoundError(Exception):
     pass
+
 
 class TaskService:
     def __init__(self, db: Session):
@@ -23,7 +25,7 @@ class TaskService:
     def update_task(self, id: str, payload: TaskUpdate) -> TaskRead:
         task = self.repository.get_by_id(id)
 
-        if task is None: 
+        if task is None:
             raise TaskNotFoundError()
 
         if payload.title is not None:
@@ -36,9 +38,9 @@ class TaskService:
 
     def delete_task(self, id: str):
         task = self.repository.get_by_id(id)
-        
-        if task is None: 
+
+        if task is None:
             raise TaskNotFoundError()
-        
+
         self.repository.delete(task=task)
         self.db.commit()
